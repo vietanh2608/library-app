@@ -9,6 +9,19 @@ public class Book {
          this.genre = genre;
      }
 
+   public String getTitle() {
+         return title;
+   }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public Genre getGenre() {
+        return genre;
+    }
+
+
     public String toString() {
       return this.title + " by " + this.author + " Type: " + this.genre;
     }
