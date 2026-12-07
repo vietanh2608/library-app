@@ -1,4 +1,5 @@
 void main() {
+String filePath = "C:\\Users\\phamv\\IdeaProjects\\library-app\\Library";
 HashMap<String, Book> map = new HashMap<>();
 Book book1 = new Book("HARRY POTTER", "JK Rowling", Genre.FANTASY);
 Book book2 = new Book("DRAGONBALL", "Akira Toriyama", Genre.FANTASY);
@@ -46,12 +47,30 @@ while (choice != 0) {
             switch (selection) {
                 case 1:
                     map.put(book1.getTitle(), book1);
+                    try(FileWriter writer = new FileWriter(filePath)) {
+                        writer.write(map.values().toString());
+
+                    }catch(IOException e) {
+                        System.out.println("fail to write file");
+                    }
                     break;
                 case 2:
                     map.put(book2.getTitle(), book2);
+                    try(FileWriter writer = new FileWriter(filePath)) {
+                        writer.write(map.values().toString());
+
+                    }catch(IOException e) {
+                        System.out.println("fail to write file");
+                    }
                     break;
                 case 3:
                     map.put(book3.getTitle(), book3);
+                    try(FileWriter writer = new FileWriter(filePath)) {
+                        writer.write(map.values().toString());
+
+                    }catch(IOException e) {
+                        System.out.println("fail to write file");
+                    }
                     break;
                 default:
                     System.out.println("Invalid choice");
@@ -76,14 +95,29 @@ while (choice != 0) {
                 System.out.println(book);
             }
             if(map.isEmpty()){
-                System.out.println("Zero book has been added!");
+                System.out.println("no books in library");
             }
+
+            try(BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+              String line;
+              while ((line = reader.readLine()) != null) {
+                  System.out.println(line);
+              }
+            }catch(IOException e) {
+                System.out.println("fail to read file");
+            }
+
             break;
 
         case 4:
             System.out.print("Choose the book to be removed: ");
             removedBook = sc.nextLine().toUpperCase().trim();
             Book removed =map.remove(removedBook);
+            try(FileWriter writer = new FileWriter(filePath)) {
+                writer.write(map.values().toString());
+            }catch (IOException e) {
+                System.out.println("fail to write file");
+            }
             if(removed == null){
                 System.out.println("No book found");
             }else{
