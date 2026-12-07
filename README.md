@@ -4,10 +4,10 @@ A small Java console app for managing a book library.
 
 ## Features
 - Book class with title, author and genre (enum)
-- Books stored in a list
+- Books stored in a Hashmap
 
 ## Planned
-- Store books in an Arraylists by title
+- Store books in a Hashmap by title
 - Menu to add, search and remove books
 - Save and load books from a file
 
