@@ -7,7 +7,7 @@ A small Java console app for managing a book library.
 - Books stored in a list
 
 ## Planned
-- Store books in a HashMap by title
+- Store books in an Arraylists by title
 - Menu to add, search and remove books
 - Save and load books from a file
 
