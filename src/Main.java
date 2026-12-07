@@ -1,5 +1,5 @@
 void main() {
-ArrayList<Book> books = new  ArrayList<Book>();
+HashMap<String, Book> map = new HashMap<>();
 Book book1 = new Book("HARRY POTTER", "JK Rowling", Genre.FANTASY);
 Book book2 = new Book("DRAGONBALL", "Akira Toriyama", Genre.FANTASY);
 Book book3 = new Book("DORAEMON", "Fujiko F Fujio ", Genre.COMIC);
@@ -45,14 +45,14 @@ while (choice != 0) {
             sc.nextLine();
             switch (selection) {
                 case 1:
-                    books.add(book1);
+                    map.put(book1.getTitle(), book1);
                     break;
                 case 2:
-                    books.add(book2);
+                    map.put(book2.getTitle(), book2);
                     break;
                 case 3:
-                books.add(book3);
-                break;
+                    map.put(book3.getTitle(), book3);
+                    break;
                 default:
                     System.out.println("Invalid choice");
                     break;
@@ -61,45 +61,36 @@ while (choice != 0) {
 
         case 2:
             System.out.print("Searching: ");
-            title = sc.nextLine().toUpperCase();
+            title = sc.nextLine().toUpperCase().trim();
+          if(!map.containsKey(title)) {
+              System.out.println("Invalid book");
+          }else{
+              System.out.println(map.get(title));
+          }
 
-           try {
-               if (title.equals("HARRY POTTER")) {
-
-                   System.out.println(book1);
-               } else if (title.equals("DRAGONBALL")) {
-
-                   System.out.println(book2);
-               } else if (title.equals("DORAEMON")) {
-                       System.out.println(book3);
-               }
-           }catch(NoSuchElementException e) {
-               System.out.println("No book found");
-           }
 
             break;
 
         case 3:
-            for(Book book : books) {
+            for(Book book : map.values()) {
                 System.out.println(book);
+            }
+            if(map.isEmpty()){
+                System.out.println("Zero book has been added!");
             }
             break;
 
         case 4:
             System.out.print("Choose the book to be removed: ");
             removedBook = sc.nextLine().toUpperCase().trim();
-            try {
-                if (removedBook.equals("HARRY POTTER")) {
-                    books.remove(book1);
-                }else if (removedBook.equals("DRAGONBALL")) {
-                    books.remove(book2);
-                }else if (removedBook.equals("DORAEMON")) {
-                    books.remove(book3);
-                }
-
-            }catch (NoSuchElementException e) {
+            Book removed =map.remove(removedBook);
+            if(removed == null){
                 System.out.println("No book found");
+            }else{
+                System.out.println(removed + " has been removed");
             }
+
+
             break;
 
         case 0:
