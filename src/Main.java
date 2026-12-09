@@ -1,6 +1,6 @@
 void main() {
 String filePath = "C:\\Users\\phamv\\IdeaProjects\\library-app\\Library";
-HashMap<String, Book> map = new HashMap<>();
+Library library = new Library();
 Book book1 = new Book("HARRY POTTER", "JK Rowling", Genre.FANTASY);
 Book book2 = new Book("DRAGONBALL", "Akira Toriyama", Genre.FANTASY);
 Book book3 = new Book("DORAEMON", "Fujiko F Fujio ", Genre.COMIC);
@@ -46,27 +46,27 @@ while (choice != 0) {
             sc.nextLine();
             switch (selection) {
                 case 1:
-                    map.put(book1.getTitle(), book1);
+                    library.addBook(book1);
                     try(FileWriter writer = new FileWriter(filePath)) {
-                        writer.write(map.values().toString());
+                        writer.write(library.getBooks().toString());
 
                     }catch(IOException e) {
                         System.out.println("fail to write file");
                     }
                     break;
                 case 2:
-                    map.put(book2.getTitle(), book2);
+                    library.addBook(book2);
                     try(FileWriter writer = new FileWriter(filePath)) {
-                        writer.write(map.values().toString());
+                        writer.write(library.getBooks().toString());
 
                     }catch(IOException e) {
                         System.out.println("fail to write file");
                     }
                     break;
                 case 3:
-                    map.put(book3.getTitle(), book3);
+                    library.addBook(book3);
                     try(FileWriter writer = new FileWriter(filePath)) {
-                        writer.write(map.values().toString());
+                        writer.write(library.getBooks().toString());
 
                     }catch(IOException e) {
                         System.out.println("fail to write file");
@@ -81,20 +81,21 @@ while (choice != 0) {
         case 2:
             System.out.print("Searching: ");
             title = sc.nextLine().toUpperCase().trim();
-          if(!map.containsKey(title)) {
+          Book found = library.findBook(title);
+          if(found == null) {
               System.out.println("Invalid book");
           }else{
-              System.out.println(map.get(title));
+              System.out.println(found);
           }
 
 
             break;
 
         case 3:
-            for(Book book : map.values()) {
+            for(Book book : library.getBooks()) {
                 System.out.println(book);
             }
-            if(map.isEmpty()){
+            if(library.isEmpty()){
                 System.out.println("no books in library");
             }
 
@@ -112,9 +113,9 @@ while (choice != 0) {
         case 4:
             System.out.print("Choose the book to be removed: ");
             removedBook = sc.nextLine().toUpperCase().trim();
-            Book removed =map.remove(removedBook);
+            Book removed = library.removeBook(removedBook);
             try(FileWriter writer = new FileWriter(filePath)) {
-                writer.write(map.values().toString());
+                writer.write(library.getBooks().toString());
             }catch (IOException e) {
                 System.out.println("fail to write file");
             }
